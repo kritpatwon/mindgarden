@@ -1,11 +1,11 @@
-import { ITEMS, KINDS } from '../data/shop.js';
+import { ITEMS, KINDS, MY_KINDS } from '../data/shop.js';
 import { S, editMe, say, setKind, setTab, t, useItem } from '../game/store.js';
 import { Button, Icon, Room, Wallet, person, shown } from '../components/ui.jsx';
 import Garden from './Garden.jsx';
 
 const TABS = [['house', 'house', 'houseTitle'], ['garden', 'navGarden', 'garden'], ['me', 'me', 'meTitle']];
 const things = (kind) => Object.keys(ITEMS).filter((k) => ITEMS[k][3] === kind);
-const BEHIND = [...['curtain', 'art', 'cup', 'cupboard', 'rug'].flatMap(things), 'lamp', 'table'];
+const BEHIND = [...['curtain', 'art', 'rug', 'cup', 'cupboard'].flatMap(things), 'lamp', 'table'];
 
 export default function House() {
   return (
@@ -20,20 +20,24 @@ export default function House() {
 }
 
 function Decorate() {
-  const me = S.tab === 'me';
-  const items = Object.keys(ITEMS).filter((k) => ITEMS[k][0] === S.tab && (me || ITEMS[k][3] === S.kind));
+  const me = S.tab === 'me', kinds = me ? MY_KINDS : KINDS, kind = me ? S.myKind : S.kind;
+  const items = Object.keys(ITEMS).filter((k) => ITEMS[k][0] === S.tab && ITEMS[k][3] === kind);
   return (
     <>
       <div className="scene-holder">
         <div className="scene" role="img" aria-label={t(me ? 'meTitle' : 'houseTitle')}>
-          <Room ids={['r-room', ...shown(BEHIND), ...person(), ...(me ? [] : shown(['cat']))]} box={me ? '66 66 210 184' : '0 0 342 300'} />
+          {me ? <Room ids={['r-dress', ...person()]} box="41 62 260 228" /> : (
+            <>
+              <Room ids={['r-room', ...shown(BEHIND)]} box="0 0 342 300" />
+              <Room ids={person()} box="-37.5 -59.9 417.1 365.9" />
+              <Room ids={shown(['cat'])} box="0 0 342 300" />
+            </>
+          )}
         </div>
       </div>
-      {!me && (
-        <div className="grid three">
-          {KINDS.map(([k, word]) => <button type="button" key={k} className="choice kind" aria-pressed={S.kind === k} onClick={() => setKind(k)}>{t(word)}</button>)}
-        </div>
-      )}
+      <div className="grid three">
+        {kinds.map(([k, word]) => <button type="button" key={k} className="choice kind" aria-pressed={kind === k} onClick={() => setKind(k)}>{t(word)}</button>)}
+      </div>
       <p role="status">{S.note ? say(S.note) : t('hIntro')}</p>
       <div className="grid two">
         {items.map((k) => {

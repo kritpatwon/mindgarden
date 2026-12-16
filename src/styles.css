@@ -182,10 +182,25 @@ button:focus-visible { outline: 4px solid var(--olive-deep); outline-offset: 4px
 .pad button { height: 64px; border: var(--line); border-radius: 16px; background: var(--paper); font-size: 2rem; line-height: 1; font-weight: 600; }
 .pad button:active { background: var(--olive-mist); }
 
+/* ---------- mahjong ---------- */
+.mj { position: relative; aspect-ratio: 3 / 4; min-width: 0; border: 2px solid var(--olive-deep); border-radius: 10px; background: var(--paper); box-shadow: 0 5px 0 var(--olive); display: flex; align-items: center; justify-content: center; transition: background-color 300ms; }
+.mj > svg:first-child { width: 84%; height: 86%; }
+.mj.back { background: var(--olive); box-shadow: 0 5px 0 var(--olive-deep); }
+.mj.good { background: var(--olive-mist); border: var(--strong); }
+.mj.bad { background: var(--clay-tint); border: var(--wrong); }
+.mj.chosen { background: var(--olive-mist); outline: 4px solid var(--olive-deep); outline-offset: -2px; }
+.mj.now, .mj.hinted { outline: 5px solid var(--gold); outline-offset: -2px; }
+.mj-grid { --w: min(84px, 11.5vh); display: grid; gap: 14px 8px; grid-template-columns: repeat(var(--cols), minmax(0, var(--w))); justify-content: center; padding-bottom: 6px; }
+.mj-grid.choices { --cols: 3; --w: min(76px, 10.5vh); column-gap: 24px; }
+/* Places count in half tiles: a tile is 2 wide and 2 high. */
+.mj-table { --w: calc(50% / var(--cols)); --h: calc(50% / var(--rows)); position: relative; flex: none; align-self: center; width: min(100%, calc(var(--cols) * 72px)); aspect-ratio: calc(var(--cols) * 3) / calc(var(--rows) * 4); margin: 10px 0 6px; }
+.mj-table .mj { position: absolute; aspect-ratio: auto; left: calc(var(--x) * var(--w)); top: calc(var(--y) * var(--h) - var(--z) * 6px); width: calc(2 * var(--w) - 2px); height: calc(2 * var(--h) - 6px); z-index: var(--z); }
+.mj-table .held { background: #d9d3b8; }
+
 /* ---------- house and garden ---------- */
 .scene-holder { position: sticky; top: 0; z-index: 2; background: var(--cream); padding: env(safe-area-inset-top) 0 4px; }
-.scene { border: var(--line); border-radius: var(--leaf); overflow: hidden; background: var(--sand); }
-.scene svg { width: 100%; aspect-ratio: 338 / 296; }
+.scene { position: relative; aspect-ratio: 342 / 300; border: var(--line); border-radius: var(--leaf); overflow: hidden; background: var(--sand); }
+.scene svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .garden { flex: none; border: var(--line); border-radius: var(--leaf); overflow: hidden; background: #a7b573; padding-bottom: 24px; }
 .garden-top { position: relative; height: 150px; }
 .gardener { position: absolute; right: 5%; top: 12px; }

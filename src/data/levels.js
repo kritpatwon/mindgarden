@@ -1,8 +1,8 @@
 // Each list has nine entries, one per level.
 // Games on the home screen, by group
-export const GROUPS = [['gPatterns', ['next', 'steps', 'grid', 'mirror', 'order', 'sort']], ['gNumbers', ['sudoku', 'sums']], ['gMemory', ['pairs']]];
+export const GROUPS = [['gMahjong', ['mjtable', 'mjpairs', 'mjhand']], ['gPatterns', ['next', 'steps', 'grid', 'mirror', 'order', 'sort']], ['gNumbers', ['sudoku', 'sums']], ['gMemory', ['pairs']]];
 // Rounds in one puzzle
-export const ROUNDS = { sudoku: 1, pairs: 1, next: 3, steps: 3, grid: 3, sums: 3, order: 3, sort: 2, mirror: 2 };
+export const ROUNDS = { sudoku: 1, pairs: 1, next: 3, steps: 3, grid: 3, sums: 3, order: 3, sort: 2, mirror: 2, mjtable: 1, mjpairs: 1, mjhand: 3 };
 // steps: how the six numbers move at each level
 export const STEPS = ['up', 'up', 'up', 'down', 'up', 'double', 'turns', 'grow', 'add'];
 // grid: [size, how it is laid out, gaps, choices]
@@ -19,5 +19,14 @@ export const SUDOKU = [[4, 2, 2, 5], [4, 2, 2, 7], [4, 2, 2, 9], [6, 2, 3, 12], 
 export const PAIRS = [[2, 2, 2], [3, 2, 3], [4, 2, 2], [3, 3, 3], [5, 2, 2], [6, 2, 3], [4, 3, 3], [9, 2, 3], [6, 3, 3]];
 // next: [repeating row, flowers shown, gap can be anywhere in the second half]
 export const NEXT = [['AB', 8, 0], ['AAB', 8, 0], ['ABC', 8, 0], ['ABAC', 8, 0], ['AABC', 8, 1], ['ABCD', 12, 1], ['ABCB', 12, 1], ['AABBC', 12, 1], ['ABCACB', 12, 1]];
+// mjtable: layers of tiles from the bottom up, each [left, top, columns, rows]. Left and top count in half tiles.
+export const MJTABLE = [
+  [[0, 0, 4, 2]], [[0, 0, 4, 3]], [[0, 0, 4, 3], [2, 1, 2, 2]], [[0, 0, 5, 3], [2, 2, 3, 1]], [[0, 0, 5, 4], [3, 2, 2, 2]],
+  [[0, 0, 6, 4], [4, 2, 2, 2]], [[0, 0, 6, 4], [2, 2, 4, 2]], [[0, 0, 6, 5], [2, 3, 4, 2]], [[0, 0, 6, 5], [2, 2, 4, 3], [4, 4, 2, 1]]
+];
+// mjpairs: [different tiles, how many alike, columns, how much they look alike]
+export const MJPAIRS = [[2, 2, 2, 'easy'], [3, 2, 3, 'easy'], [4, 2, 4, 'easy'], [6, 2, 4, 'easy'], [6, 2, 4, 'all'], [4, 3, 4, 'easy'], [8, 2, 4, 'all'], [8, 2, 4, 'suit'], [10, 2, 5, 'all']];
+// mjhand: [tiles in the hand, tiles turned over, choices, columns]
+export const MJHAND = [[3, 1, 3, 3], [5, 1, 3, 3], [6, 1, 3, 3], [6, 1, 6, 3], [8, 1, 6, 4], [8, 2, 6, 4], [9, 2, 6, 5], [9, 3, 6, 5], [11, 3, 6, 6]];
 // sums: [how many numbers, largest number]
 export const SUMS = [[2, 6], [2, 9], [2, 15], [3, 6], [3, 9], [3, 15], [4, 9], [4, 15], [4, 25]];

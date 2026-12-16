@@ -13,11 +13,11 @@ const fresh = () => ({
   lang: (navigator.language || '').toLowerCase().startsWith('th') ? 'th' : 'en',
   leaves: 10, coins: 0, // enough for a first marigold
   skipped: 0, // days skipped with ?preview
-  lvl: { sudoku: 1, pairs: 1, next: 1, sums: 1, steps: 1, grid: 1, mirror: 1, order: 1, sort: 1 },
+  lvl: { sudoku: 1, pairs: 1, next: 1, sums: 1, steps: 1, grid: 1, mirror: 1, order: 1, sort: 1, mjtable: 1, mjpairs: 1, mjhand: 1 },
   beds: [], // { k: flower, w: days watered, last: day last watered, got: coins collected }
   owned: ['curtains', 'rug', 'glasses'], on: ['curtains', 'rug'],
   id: '', me: null, form: { name: '', age: '', gender: '', avatar: '' }, missing: '',
-  screen: 'login', from: 'home', editFrom: 'settings', game: 'sudoku', pick: 1, tab: 'house', kind: 'curtain',
+  screen: 'login', from: 'home', editFrom: 'settings', game: 'sudoku', pick: 1, tab: 'house', kind: 'curtain', myKind: 'hat',
   note: null, got: 0, winArt: 'lotus', P: null, day: 0
 });
 
@@ -169,10 +169,10 @@ export function buySeed(k) {
 
 // ---------- house ----------
 export const setTab = act((tab) => { S.tab = tab; S.note = null; });
-export const setKind = act((kind) => { S.kind = kind; S.note = null; });
+export const setKind = act((kind) => { S[S.tab === 'me' ? 'myKind' : 'kind'] = kind; S.note = null; });
 function wear(k) {
   const kind = ITEMS[k][3];
-  S.on = [...S.on.filter((x) => !kind || kind === 'more' || ITEMS[x][3] !== kind), k];
+  S.on = [...S.on.filter((x) => !kind || kind === 'more' || kind === 'extra' || ITEMS[x][3] !== kind), k];
 }
 export const useItem = act((k) => {
   const price = ITEMS[k][1];

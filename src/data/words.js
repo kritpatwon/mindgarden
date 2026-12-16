@@ -22,7 +22,7 @@ export const WORDS = {
   needOne: ['1 flower needs water today', 'วันนี้มีดอกไม้ 1 ต้นรอรดน้ำ'], needMany: ['{0} flowers need water today', 'วันนี้มีดอกไม้ {0} ต้นรอรดน้ำ'],
   readyCard: ['A flower has fully grown', 'มีดอกไม้บานเต็มที่แล้ว'], calmCard: ['Your garden is watered today', 'วันนี้รดน้ำสวนแล้ว'], emptyCard: ['Your garden is ready for a seed', 'สวนพร้อมให้ปลูกดอกไม้แล้ว'],
   waterGarden: ['Water the garden', 'ไปรดน้ำสวน'], seeGarden: ['See the garden', 'ไปดูสวน'],
-  choosePuzzle: ['Nine puzzles to choose from', 'มีเกมให้เลือก 9 เกม'], levelOf: ['Level {0} of 9', 'ระดับ {0} จาก 9'], level: ['Level {0}', 'ระดับ {0}'],
+  choosePuzzle: ['Twelve puzzles to choose from', 'มีเกมให้เลือก 12 เกม'], levelOf: ['Level {0} of 9', 'ระดับ {0} จาก 9'], level: ['Level {0}', 'ระดับ {0}'],
   sudoku: ['Sudoku', 'ซูโดกุ'], pairs: ['Find the pairs', 'จับคู่ดอกไม้'], next: ['What comes next?', 'ดอกไหนต่อไป'], sums: ['Make the total', 'บวกให้พอดี'],
   sudokuAbout: ['Fill every row, column and box. Use each number once.', 'เติมเลขทุกแถว ทุกหลัก และทุกกรอบ โดยไม่ซ้ำกัน'],
   pairsAbout: ['Remember where each flower is hiding.', 'จำให้ได้ว่าดอกไม้แต่ละดอกอยู่ตรงไหน'],
@@ -71,6 +71,36 @@ export const WORDS = {
   rug2: ['Striped rug', 'พรมลายทาง'],
   nTitle: ['What happens next', 'ต่อไปจะเป็นอย่างไร'], nTomorrow: ['{0} blooms tomorrow.', '{0}จะบานพรุ่งนี้'], nDays: ['{0} blooms in {1} days.', '{0}จะบานในอีก {1} วัน'], nReady: ['{0} is in bloom. Tap it for {1} coins.', '{0}บานแล้ว แตะเพื่อรับ {1} เหรียญ'], nKeep: ['Come back tomorrow and water again.', 'พรุ่งนี้กลับมารดน้ำอีกครั้ง'], nPlant: ['Plant a new seed to keep growing.', 'ปลูกเมล็ดใหม่ให้สวนโตต่อไป'], nPlay: ['Play for more leaves', 'เล่นเกมเก็บใบไม้'],
   rug: ['Round rug', 'พรมกลม'], picture: ['Lotus picture', 'ภาพดอกบัว'], lamp: ['Floor lamp', 'โคมไฟ'], table: ['Tea table', 'โต๊ะน้ำชา'], cat: ['Cat', 'แมว'],
-  hat: ['Straw hat', 'หมวกสาน'], glasses: ['Glasses', 'แว่นตา'], bloom: ['Hair flower', 'ดอกไม้ติดผม'], scarf: ['Scarf', 'ผ้าพันคอ'], apron: ['Apron', 'ผ้ากันเปื้อน'], can: ['Watering can', 'บัวรดน้ำ'],
-  aCell: ['Row {0}, column {1}, {2}', 'แถว {0} หลัก {1} {2}'], aEmpty: ['empty', 'ว่าง'], aHidden: ['Hidden tile {0}', 'แผ่นที่ {0} ยังไม่เปิด']
+  hat: ['Straw hat', 'หมวกสาน'], glasses: ['Round glasses', 'แว่นทรงกลม'], bloom: ['Hair flower', 'ดอกไม้ติดผม'], scarf: ['Scarf', 'ผ้าพันคอ'], apron: ['Apron', 'ผ้ากันเปื้อน'], can: ['Watering can', 'บัวรดน้ำ'],
+  aCell: ['Row {0}, column {1}, {2}', 'แถว {0} หลัก {1} {2}'], aEmpty: ['empty', 'ว่าง'], aHidden: ['Hidden tile {0}', 'แผ่นที่ {0} ยังไม่เปิด'],
+  // things to wear and carry
+  kHat: ['Hats', 'หมวก'], kEye: ['Glasses', 'แว่นตา'], kNeck: ['Neck', 'รอบคอ'], kWear: ['Clothes', 'เสื้อผ้า'],
+  kHand: ['In hand', 'ของในมือ'], hat2: ['Knitted hat', 'หมวกไหมพรม'], hat3: ['Flower hat', 'หมวกดอกไม้'], phones: ['Headphones', 'หูฟัง'],
+  glasses2: ['Square glasses', 'แว่นทรงเหลี่ยม'], glasses3: ['Sunglasses', 'แว่นกันแดด'], beads: ['Bead necklace', 'สร้อยลูกปัด'], camera: ['Camera', 'กล้องถ่ายรูป'],
+  cardigan: ['Cardigan', 'เสื้อคลุมไหมพรม'], shawl: ['Flower shawl', 'ผ้าคลุมไหล่'], bouquet: ['Bouquet', 'ช่อดอกไม้'], basket: ['Flower basket', 'ตะกร้าดอกไม้'],
+  cane: ['Walking stick', 'ไม้เท้า'], umbrella: ['Umbrella', 'ร่ม'], tablet: ['Puzzle tablet', 'แท็บเล็ต'], watch: ['Smart watch', 'นาฬิกาอัจฉริยะ'],
+  book: ['Book', 'หนังสือ'], bag: ['Shoulder bag', 'กระเป๋าสะพาย'], rug3: ['Lotus rug', 'พรมดอกบัว'],
+  // mahjong
+  gMahjong: ['Mahjong memories', 'ไพ่นกกระจอกในความทรงจำ'],
+  mjtable: ['Mahjong pairs', 'จับคู่ไพ่นกกระจอก'], mjpairs: ['Turn and remember', 'เปิดไพ่ทายใจ'], mjhand: ['Which tile was it?', 'ไพ่ใบไหนนะ'],
+  mjtableAbout: ['Take two matching tiles at a time until the table is clear.', 'หยิบไพ่ที่เหมือนกันทีละคู่จนหมดโต๊ะ'],
+  mjpairsAbout: ['The tiles lie face down. Remember where each one is.', 'ไพ่คว่ำอยู่ จำให้ได้ว่าแต่ละใบอยู่ตรงไหน'],
+  mjhandAbout: ['Look at your tiles. Then some turn over, and you say what they were.', 'ดูไพ่ในมือ แล้วบอกว่าใบที่คว่ำคือใบไหน'],
+  mjtableFlat: ['{0} tiles side by side.', 'ไพ่ {0} ใบ วางเรียงกัน'], mjtableStack: ['{0} tiles, some on top of others.', 'ไพ่ {0} ใบ วางซ้อนกัน'],
+  mjpairsTwo: ['{0} tiles. Find two alike.', 'ไพ่ {0} ใบ หาใบที่เหมือนกัน 2 ใบ'], mjpairsThree: ['{0} tiles. Find three alike.', 'ไพ่ {0} ใบ หาใบที่เหมือนกัน 3 ใบ'],
+  mjhandLevel: ['{0} tiles to remember, {1} turned over.', 'จำไพ่ {0} ใบ คว่ำไว้ {1} ใบ'],
+  mjTwo: ['Find two alike', 'หาไพ่ที่เหมือนกันสองใบ'], mjThree: ['Find three alike', 'หาไพ่ที่เหมือนกันสามใบ'], mjLook: ['Remember these tiles', 'จำไพ่เหล่านี้'],
+  mMjtable: ['Tap two bright tiles that are alike.', 'แตะไพ่สีสว่างที่เหมือนกันสองใบ'], mMjLook: ['Take your time.', 'ค่อย ๆ ดูได้เลย'], mMjhand: ['Choose the tile with the gold edge.', 'ไพ่ใบที่มีกรอบสีทองคือใบไหน'],
+  mjHeld: ['That one is held in place. Try a bright tile.', 'ใบนี้ยังหยิบไม่ได้ ลองใบที่สว่าง'], mjHeldTile: ['held in place', 'ยังหยิบไม่ได้'], mjTurned: ['Turned over', 'คว่ำอยู่'],
+  mjDiffer: ['Not a pair. Look for one like this.', 'ยังไม่ใช่คู่ หาใบที่เหมือนใบนี้'], mjPair: ['A pair: {0}.', 'ได้คู่แล้ว {0}'], mjTrio: ['Three alike: {0}.', 'ครบสามใบ {0}'], mjWas: ['That’s it: {0}.', 'ใช่แล้ว {0}'],
+  mjMixed: ['A pair. The tiles are mixed for you again.', 'ได้คู่แล้ว สลับไพ่ที่เหลือให้ใหม่'], mjClear: ['That’s it. The table is clear.', 'เก่งมาก หมดโต๊ะแล้ว'], mjHint: ['The outlined tiles are alike.', 'ใบที่มีกรอบเหมือนกัน'],
+  'm-we': ['East wind', 'ลมตะวันออก'], 'm-ws': ['South wind', 'ลมใต้'], 'm-ww': ['West wind', 'ลมตะวันตก'], 'm-wn': ['North wind', 'ลมเหนือ'],
+  'm-rr': ['Red dragon', 'มังกรแดง'], 'm-rg': ['Green dragon', 'มังกรเขียว'], 'm-rw': ['White dragon', 'มังกรขาว'],
+  'm-fo': ['Orchid', 'กล้วยไม้'], 'm-fl': ['Lotus', 'ดอกบัว'], 'm-fm': ['Marigold', 'ดาวเรือง'], 'm-fp': ['Plumeria', 'ลีลาวดี']
 };
+// The numbered tiles: 1 to 9 of each family
+for (let n = 1; n < 10; n++) {
+  WORDS['m-c' + n] = [n + ' of characters', n + ' หมื่น'];
+  WORDS['m-d' + n] = [n + ' of circles', n + ' วง'];
+  WORDS['m-b' + n] = [n + ' of bamboo', n + ' ไผ่'];
+}

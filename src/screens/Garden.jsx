@@ -13,7 +13,7 @@ export default function Garden() {
       <div className="garden">
         <div className="garden-top">
           <Ground id="y-top" box="0 0 338 150" />
-          <Room className="gardener" ids={person()} box="112 72 168 220" width="104" height="136" />
+          <Room className="gardener" ids={person()} box="96 72 176 230" width="104" height="136" />
         </div>
         {Array.from({ length: rows }, (_, r) => (
           <div className="garden-row" key={r}>

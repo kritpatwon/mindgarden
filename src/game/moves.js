@@ -2,6 +2,7 @@
 // P is the puzzle being played. Messages are [word key, ...values].
 import { ROUNDS } from '../data/levels.js';
 import { makeRound } from './puzzles.js';
+import { findPair, isFree, mix } from './mahjong.js';
 
 const tell = (P, kind, ...msg) => { P.kind = kind; P.msg = msg; };
 const quiet = (P) => { P.kind = ''; P.msg = null; };
@@ -47,7 +48,7 @@ export function turnTile(P, i) {
   if (P.turned.length < P.k) return quiet(P);
   P.turned.forEach((x) => { P.tiles[x].found = true; });
   P.turned = [];
-  if (P.tiles.every((x) => x.found)) { tell(P, 'good', 'all'); won(P); } else tell(P, 'good', P.k === 3 ? 'trio' : 'pair');
+  if (P.tiles.every((x) => x.found)) { tell(P, 'good', 'all'); won(P); } else if (P.game === 'mjpairs') tell(P, 'good', P.k === 3 ? 'mjTrio' : 'mjPair', 'm-' + tile.f); else tell(P, 'good', P.k === 3 ? 'trio' : 'pair');
 }
 
 // ---------- what comes next, number steps, finish the grid ----------
@@ -90,12 +91,40 @@ export function addNumber(P, i) {
   if (P.sel.reduce((a, x) => a + P.nums[x], 0) === P.goal) { tell(P, 'good', 'good'); won(P); } else tell(P, 'bad', 'bad');
 }
 
+// ---------- mahjong: take pairs from the table ----------
+export function takeTile(P, i) {
+  const tile = P.tiles[i], first = P.tiles[P.at];
+  if (P.done || tile.gone) return;
+  P.mark = [];
+  if (!isFree(P.tiles, i)) return tell(P, '', 'mjHeld');
+  if (i === P.at) { P.at = -1; return quiet(P); }
+  if (!first) { P.at = i; return quiet(P); }
+  if (first.f !== tile.f) { P.at = i; return tell(P, 'bad', 'mjDiffer'); }
+  first.gone = tile.gone = true; P.at = -1;
+  if (P.tiles.every((x) => x.gone)) { tell(P, 'good', 'mjClear'); return won(P); }
+  if (findPair(P.tiles)) return tell(P, 'good', 'mjPair', 'm-' + tile.f);
+  mix(P.tiles, P.cols);
+  tell(P, 'good', 'mjMixed');
+}
+
+// ---------- mahjong: which tile was it ----------
+export function nameTile(P, f) {
+  choose(P, f);
+  if (P.kind === 'good') tell(P, 'good', 'mjWas', 'm-' + f);
+}
+
 // ---------- hints ----------
 const hintOption = (word) => (P) => {
   const out = P.options.find((x) => x !== P.row[P.gaps[0]] && !P.out.includes(x));
   if (out !== undefined) { P.out.push(out); tell(P, '', word); }
 };
 const hintTap = (P) => { P.mark = P.items.indexOf(P.seq[P.at]); P.wrong = -1; tell(P, '', 'hTap'); };
+function hintPairs(P) {
+  coverMisses(P);
+  const f = P.tiles[P.turned.length ? P.turned[0] : P.tiles.findIndex((x) => !x.found)].f;
+  P.mark = P.tiles.map((x, i) => i).filter((i) => P.tiles[i].f === f);
+  tell(P, '', P.game === 'mjpairs' ? 'mjHint' : 'hPairs');
+}
 const HINTS = {
   sudoku(P) {
     let i = P.at;
@@ -103,12 +132,8 @@ const HINTS = {
     P.at = i; P.val[i] = P.sol[i];
     settle(P, 'hSudoku', P.sol[i]);
   },
-  pairs(P) {
-    coverMisses(P);
-    const f = P.tiles[P.turned.length ? P.turned[0] : P.tiles.findIndex((x) => !x.found)].f;
-    P.mark = P.tiles.map((x, i) => i).filter((i) => P.tiles[i].f === f);
-    tell(P, '', 'hPairs');
-  },
+  pairs: hintPairs, mjpairs: hintPairs, mjhand: hintOption('hNumber'),
+  mjtable(P) { P.mark = findPair(P.tiles); P.at = -1; tell(P, '', 'mjHint'); },
   next: hintOption('hNext'), grid: hintOption('hNext'), steps: hintOption('hNumber'),
   order: hintTap, sort: hintTap,
   mirror(P) { P.mark = P.want.find((i) => !P.put.includes(i)); P.wrong = -1; tell(P, '', 'hTap'); },

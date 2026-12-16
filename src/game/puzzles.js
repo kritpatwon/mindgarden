@@ -1,6 +1,7 @@
 // Builds the puzzles. Pure functions: no screen, no saved state.
 import { BLOOMS } from '../data/shop.js';
-import { GRID, MIRROR, NEXT, ORDER, PAIRS, SORT, STEPS, SUDOKU, SUMS } from '../data/levels.js';
+import { lookalikes, makeHand, pool, stack } from './mahjong.js';
+import { GRID, MIRROR, MJHAND, MJPAIRS, MJTABLE, NEXT, ORDER, PAIRS, SORT, STEPS, SUDOKU, SUMS } from '../data/levels.js';
 
 const range = (n) => [...Array(n).keys()];
 
@@ -95,6 +96,25 @@ const MAKERS = {
   sort(l, rnd) {
     const [n, max, down] = SORT[l], items = shuffle(range(max), rnd).slice(0, n).map((x) => x + 1);
     return { items, down, seq: items.slice().sort((a, b) => (down ? b - a : a - b)), at: 0, wrong: -1, mark: -1 };
+  },
+
+  mjtable(l, rnd) {
+    const [, , cols, rows] = MJTABLE[l][0];
+    return { cols, rows, tiles: stack(MJTABLE[l], rnd), at: -1, mark: [] };
+  },
+
+  mjpairs(l, rnd) {
+    const [n, k, cols, kind] = MJPAIRS[l];
+    const tiles = pool(kind, rnd).slice(0, n).flatMap((f) => range(k).map(() => ({ f, open: false, found: false })));
+    return { k, cols, tiles: shuffle(tiles, rnd), turned: [], miss: false, mark: [] };
+  },
+
+  mjhand(l, rnd) {
+    const [n, holes, choices, cols] = MJHAND[l], row = makeHand(n, rnd);
+    const gaps = shuffle(range(n), rnd).slice(0, holes).sort((a, b) => a - b);
+    const right = [...new Set(gaps.map((i) => row[i]))];
+    const wrong = lookalikes(right[0], row, rnd).slice(0, choices - right.length);
+    return { row, cols, gaps, filled: [], out: [], options: shuffle([...right, ...wrong], rnd), show: true };
   }
 };
 

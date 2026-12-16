@@ -1,3 +1,4 @@
+import { WORN } from '../data/shop.js';
 import { S, go, t } from '../game/store.js';
 
 /** A small line icon, 28 by 28. */
@@ -32,7 +33,6 @@ export const Wallet = () => (
   </div>
 );
 
-const WORN = ['scarf', 'apron', 'glasses', 'hat', 'bloom', 'can']; // back to front
 /** Which of these things a player is using, as picture names. */
 export const shown = (list, who = S) => list.filter((k) => who.on.includes(k)).map((k) => 'd-' + k);
 /** A player's avatar with everything they are wearing. */

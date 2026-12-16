@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import art from './data/art.svg?raw';
+import mahjong from './data/mahjong.svg?raw';
 import { S, go, t, useStore } from './game/store.js';
 import { Icon } from './components/ui.jsx';
 import Login from './screens/Login.jsx';
@@ -48,7 +49,7 @@ export default function App() {
 }
 
 // Every picture in the app, once. Others point to it with <use href="#...">.
-const drawn = { __html: art };
+const drawn = { __html: art + mahjong };
 let hidden;
 function Artwork() {
   return (hidden ??= <div className="artwork" aria-hidden="true" dangerouslySetInnerHTML={drawn} />);

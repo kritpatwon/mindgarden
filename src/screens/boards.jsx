@@ -1,7 +1,8 @@
 // The playing area of each game. The looks of a tile come from its classes:
 // good, bad, hinted, chosen… (see styles.css).
 import { act, t } from '../game/store.js';
-import { addNumber, choose, enterDigit, pickCell, place, tapNext, turnTile } from '../game/moves.js';
+import { isFree } from '../game/mahjong.js';
+import { addNumber, choose, enterDigit, nameTile, pickCell, place, takeTile, tapNext, turnTile } from '../game/moves.js';
 import { Art, Button, Icon } from '../components/ui.jsx';
 
 const cls = (...names) => names.filter(Boolean).join(' ');
@@ -142,6 +143,64 @@ export function Sums({ P }) {
         })}
       </div>
       <p className="title sum">{picked.join(' + ')}{picked.length > 1 && ' = ' + picked.reduce((a, x) => a + x, 0)}</p>
+    </>
+  );
+}
+
+// ---------- mahjong ----------
+const TileArt = ({ f, label }) => <svg viewBox="0 0 60 80" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}><use href={'#m-' + f} /></svg>;
+
+/** Tiles lying on each other. The bright ones can be taken. */
+export const MjTable = ({ P }) => (
+  <div className="mj-table" style={{ '--cols': P.cols, '--rows': P.rows }}>
+    {P.tiles.map((x, i) => {
+      if (x.gone) return null;
+      const free = isFree(P.tiles, i);
+      return (
+        <button
+          type="button" key={i} onClick={act(() => takeTile(P, i))} aria-label={t('m-' + x.f) + (free ? '' : ', ' + t('mjHeldTile'))} aria-pressed={i === P.at}
+          className={cls('mj', !free && 'held', i === P.at && 'chosen', P.mark.includes(i) && 'hinted')} style={{ '--x': x.x, '--y': x.y, '--z': x.z }}
+        ><TileArt f={x.f} /></button>
+      );
+    })}
+  </div>
+);
+
+export const MjPairs = ({ P }) => (
+  <div className="mj-grid" style={{ '--cols': P.cols }}>
+    {P.tiles.map((x, i) => {
+      const up = x.open || x.found;
+      return (
+        <button
+          type="button" key={i} onClick={act(() => turnTile(P, i))} aria-label={up ? t('m-' + x.f) : t('aHidden', i + 1)}
+          className={cls('mj', x.found ? 'good' : P.miss && P.turned.includes(i) ? 'bad' : !up && 'back', P.mark.includes(i) && !x.found && 'hinted')}
+        ><TileArt f={up ? x.f : 'back'} /></button>
+      );
+    })}
+  </div>
+);
+
+export function MjHand({ P }) {
+  return (
+    <>
+      <div className="mj-grid" style={{ '--cols': P.cols }}>
+        {P.row.map((f, i) => {
+          const hole = !P.show && P.gaps.includes(i), now = hole && P.gaps[0] === i;
+          return <div key={i} className={cls('mj', now ? 'back now' : hole ? 'back' : P.filled.includes(i) && 'good')}><TileArt f={hole ? 'back' : f} label={hole ? t(now ? 'mjhand' : 'mjTurned') : t('m-' + f)} /></div>;
+        })}
+      </div>
+      {P.show && <Button kind="main" onClick={act(() => { P.show = false; window.scrollTo(0, 0); })}>{t('ready')}</Button>}
+      {!P.show && !P.done && (
+        <>
+          <h2 className="heading">{t('yourChoice')}</h2>
+          <div className="mj-grid choices">
+            {P.options.map((f) => {
+              const out = P.out.includes(f);
+              return <button type="button" key={f} className={cls('mj', out && 'bad')} disabled={out} aria-label={t('m-' + f)} onClick={act(() => nameTile(P, f))}><TileArt f={f} />{out && <Corner icon="again" />}</button>;
+            })}
+          </div>
+        </>
+      )}
     </>
   );
 }

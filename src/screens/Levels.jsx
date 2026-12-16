@@ -1,4 +1,4 @@
-import { GRID, MIRROR, NEXT, ORDER, PAIRS, SORT, STEPS, SUDOKU, SUMS } from '../data/levels.js';
+import { GRID, MIRROR, MJHAND, MJPAIRS, MJTABLE, NEXT, ORDER, PAIRS, SORT, STEPS, SUDOKU, SUMS } from '../data/levels.js';
 import { S, act, go, openLevels, play, reward, t } from '../game/store.js';
 import { Button, Icon, Pill } from '../components/ui.jsx';
 
@@ -13,6 +13,9 @@ const ABOUT = {
   sudoku: (i) => t('sudokuLevel', SUDOKU[i][0], SUDOKU[i][3]),
   pairs: (i) => t(PAIRS[i][1] === 3 ? 'triosLevel' : 'pairsLevel', PAIRS[i][0] * PAIRS[i][1]),
   next: (i) => t(NEXT[i][2] ? 'nextLevelAny' : 'nextLevel', NEXT[i][1]),
+  mjtable: (i) => t(MJTABLE[i].length > 1 ? 'mjtableStack' : 'mjtableFlat', MJTABLE[i].reduce((a, x) => a + x[2] * x[3], 0)),
+  mjpairs: (i) => t(MJPAIRS[i][1] === 3 ? 'mjpairsThree' : 'mjpairsTwo', MJPAIRS[i][0] * MJPAIRS[i][1]),
+  mjhand: (i) => t('mjhandLevel', MJHAND[i][0], MJHAND[i][1]),
   sums: (i) => t('sumsLevel', SUMS[i][0], SUMS[i][1])
 };
 

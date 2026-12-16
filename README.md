@@ -1,7 +1,7 @@
 # Mindgarden
 
 A puzzle and garden app for older people, made for the phone's browser. Thai and English.
-Nine puzzles with nine levels give leaves; leaves buy seeds; watered flowers give coins; coins furnish the house.
+Twelve puzzles with nine levels give leaves; leaves buy seeds; watered flowers give coins; coins furnish the house.
 
 ## Run it
 
