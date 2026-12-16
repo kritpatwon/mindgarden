@@ -1,6 +1,7 @@
 import { GROUPS } from '../data/levels.js';
 import { S, chooseGame, go, ready, setTab, t, thirsty } from '../game/store.js';
 import { Art, Button, LanguageButton, Wallet } from '../components/ui.jsx';
+import MusicButton from '../components/MusicButton.jsx';
 
 function greeting() {
   const hour = new Date().getHours(), g = t(hour < 12 ? 'morning' : hour < 17 ? 'afternoon' : 'evening');
@@ -15,7 +16,10 @@ export default function Home() {
   return (
     <div className="stack wide">
       <header className="stack close">
-        <div className="row spread"><Art id="logo" size={64} label="Mindgarden" /><LanguageButton /></div>
+        <div className="row spread top">
+          <Art id="logo" size={64} label="Mindgarden" />
+          <div className="tools"><MusicButton /><LanguageButton /></div>
+        </div>
         <h1 className="display">{greeting()}</h1>
         <Wallet />
       </header>

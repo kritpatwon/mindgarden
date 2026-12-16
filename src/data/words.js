@@ -62,6 +62,7 @@ export const WORDS = {
   hIntro: ['Choose one to buy or change.', 'เลือกซื้อหรือเปลี่ยนได้ตามใจ'], hMore: ['You need {0} more coins. Full flowers give coins.', 'ต้องมีอีก {0} เหรียญ ดอกที่บานเต็มที่จะให้เหรียญ'], hNew: ['{0}: all yours.', '{0} เป็นของคุณแล้ว'],
   iOn: ['In use', 'ใช้อยู่'], iOff: ['Use this', 'นำมาใช้'],
   navHome: ['Puzzles', 'เกม'], navGarden: ['Garden', 'สวน'], navShop: ['Seeds', 'เมล็ด'], navHouse: ['House', 'บ้าน'],
+  music: ['Music', 'เพลง'], musicOn: ['Turn the music on', 'เปิดเพลง'], musicOff: ['Turn the music off', 'ปิดเพลง'],
   marigold: ['Marigold', 'ดาวเรือง'], jasmine: ['Jasmine', 'มะลิ'], pea: ['Butterfly pea', 'อัญชัน'], hibiscus: ['Hibiscus', 'ชบา'], sunflower: ['Sunflower', 'ทานตะวัน'], plumeria: ['Plumeria', 'ลีลาวดี'], orchid: ['Orchid', 'กล้วยไม้'], lotus: ['Lotus', 'บัว'], leaf: ['Leaf', 'ใบไม้'],
   kCurtain: ['Curtains', 'ผ้าม่าน'], kArt: ['Artwork', 'รูปภาพ'], kCup: ['Cups', 'ถ้วย'], kCupboard: ['Cupboard', 'ตู้'], kRug: ['Rugs', 'พรม'], kMore: ['More', 'อื่น ๆ'],
   curtains: ['Flower curtains', 'ม่านลายดอก'], curtains2: ['Striped curtains', 'ม่านลายทาง'], curtains3: ['White curtains', 'ม่านขาว'],

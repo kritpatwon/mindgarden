@@ -1,11 +1,15 @@
 import { logIn, newPlayer, others, t } from '../game/store.js';
 import { Art, Button, Face, LanguageButton } from '../components/ui.jsx';
+import MusicButton from '../components/MusicButton.jsx';
 
 /** Shown after logging out: tap a name to carry on, or start as someone new. */
 export default function Players() {
   return (
     <div className="stack wide">
-      <div className="row spread"><Art id="logo" size={64} label="Mindgarden" /><LanguageButton /></div>
+      <div className="row spread top">
+        <Art id="logo" size={64} label="Mindgarden" />
+        <div className="tools"><MusicButton /><LanguageButton /></div>
+      </div>
       <div>
         <h1 className="title">{t('whoPlays')}</h1>
         <p className="soft">{t('tapName')}</p>

@@ -1,5 +1,6 @@
 import { S, act, leaveLogin, others, saveMe, t } from '../game/store.js';
 import { Art, Icon, LanguageButton, Pill, Room } from '../components/ui.jsx';
+import MusicButton from '../components/MusicButton.jsx';
 
 const set = act((key, value) => { S.form[key] = value; S.missing = ''; });
 // Thai digits count as digits too.
@@ -9,7 +10,13 @@ export default function Login() {
   const f = S.form, missing = S.missing;
   return (
     <form className="login" noValidate onSubmit={(e) => { e.preventDefault(); saveMe(); }}>
-      {S.me || others().length ? <Pill icon="back" onClick={leaveLogin}>{t('back')}</Pill> : <LanguageButton />}
+      <div className="row spread top">
+        {(S.me || others().length) ? <Pill icon="back" onClick={leaveLogin}>{t('back')}</Pill> : null}
+        <div className="tools">
+          <MusicButton />
+          {!(S.me || others().length) && <LanguageButton />}
+        </div>
+      </div>
       <div className="row tight">
         <Art id="logo" size={80} />
         <div>

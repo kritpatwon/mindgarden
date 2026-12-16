@@ -20,6 +20,7 @@ const NAV = [['home', 'navHome', 'puzzle'], ['shop', 'navShop', 'seed'], ['house
 export default function App() {
   useStore();
   const Screen = SCREENS[S.screen] || Home;
+  const hasNav = NAV.some(([s]) => s === S.screen);
 
   useEffect(() => { document.documentElement.lang = S.lang; }, [S.lang]);
   // Tell screen readers about the new screen by moving to its heading.
@@ -34,7 +35,7 @@ export default function App() {
     <div className="app">
       <Artwork />
       <main className="screen" key={S.screen}><Screen /></main>
-      {NAV.some(([s]) => s === S.screen) && (
+      {hasNav && (
         <nav className="nav">
           {NAV.map(([s, word, icon]) => (
             <button type="button" key={s} onClick={() => go(s)} aria-current={S.screen === s ? 'page' : undefined}>

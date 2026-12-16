@@ -26,6 +26,7 @@ Add `?preview` to the address to open all levels and get a "skip to tomorrow" bu
 | Colours, sizes | `src/styles.css` |
 | What a new player starts with | `fresh()` in `src/game/store.js` |
 | Puzzle making / taps and hints | `src/game/puzzles.js`, `src/game/moves.js` |
+| The lofi background music | `src/game/music.js` and `src/game/tune.js` |
 | Screens | `src/screens/` |
 
 ## Good to know
